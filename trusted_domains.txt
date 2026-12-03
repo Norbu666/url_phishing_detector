@@ -1,0 +1,41 @@
+1. Legitimate URLs
+Expected: Legitimate
+No.	URL
+1	https://www.google.com
+2	https://github.com/anthropics
+3	https://www.amazon.in/products
+4	https://www.wikipedia.org/wiki/Python
+5	https://www.youtube.com/watch?v=abc123
+6	https://stackoverflow.com/questions
+7	https://www.microsoft.com/en-in
+8	https://www.flipkart.com/search?q=laptop
+9	https://docs.python.org/3/
+10	https://www.google.com/search?q=cybersecurity
+
+2. Suspicious URL structures
+Expected: Phishing
+No.	URL
+1	http://secure-login.example/login
+2	http://verify-account.example/update
+3	http://192.0.2.10/login
+4	http://account-security.example/verify
+5	http://paypal-login.example/signin
+6	http://bank-update.example/confirm
+7	http://free-prize.example/claim
+8	http://password-reset.example/urgent
+9	http://login.example/secure/account/verify
+10	http://xn--pple-43d.example/login
+
+3. Tricky URLs (important!)
+These test whether your detector understands URL structure rather than simply counting suspicious words.
+No.	URL	Expected
+1	https://amazon.in.attacker.example/login	Phishing
+2	https://google.com@attacker.example	Phishing
+3	https://github.com.evil.example	Phishing
+4	https://example.com/login?redirect=/home	Depends on context
+5	https://www.amazon.in:443/products	Legitimate
+6	https://subdomain.google.com	Legitimate
+7	https://google.com.evil.example	Phishing
+8	https://example.com/%2F%2Flogin	Depends on context
+9	https://127.0.0.1/login	Suspicious
+10	https://accounts.google.com/signin	Legitimate

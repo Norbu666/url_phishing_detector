@@ -1,0 +1,116 @@
+# Trusted domains for the allow-list rule (see url_rules.py).
+#
+# One domain per line; '#' starts a comment. A line "google.com" trusts exactly the
+# hosts google.com and www.google.com - NOT other subdomains, because anyone can
+# publish under sites.google.com, docs.google.com or something.blogspot.com.
+# A specific subdomain can be trusted by listing it in full (accounts.google.com).
+#
+# The list must stay small and limited to verified domains. Link shorteners
+# (bit.ly, t.co, tinyurl.com ...) and free hosting / blog domains do not belong
+# here, and a trusted domain can still appear in a phishing URL through an open
+# redirect (https://www.google.com/url?q=https://evil.example).
+# Every entry is also used by the look-alike rule: github.com.evil.example is
+# flagged because it starts with the trusted github.com and then continues.
+
+# Search
+google.com
+bing.com
+duckduckgo.com
+yahoo.com
+
+# Developer sites and documentation
+github.com
+gitlab.com
+stackoverflow.com
+stackexchange.com
+python.org
+pypi.org
+npmjs.com
+mozilla.org
+w3.org
+
+# Microsoft / Apple / cloud providers
+microsoft.com
+apple.com
+azure.com
+office.com
+live.com
+outlook.com
+icloud.com
+cloudflare.com
+
+# Google services by their specific host (subdomains are never trusted by default)
+accounts.google.com
+
+# Encyclopedias, media, learning
+wikipedia.org
+youtube.com
+bbc.com
+bbc.co.uk
+nytimes.com
+theguardian.com
+cnn.com
+reddit.com
+medium.com
+quora.com
+khanacademy.org
+coursera.org
+edx.org
+udemy.com
+mit.edu
+stanford.edu
+nih.gov
+who.int
+archive.org
+
+# Social and communication
+facebook.com
+instagram.com
+x.com
+twitter.com
+linkedin.com
+pinterest.com
+snapchat.com
+tiktok.com
+twitch.tv
+tumblr.com
+whatsapp.com
+telegram.org
+discord.com
+slack.com
+zoom.us
+dropbox.com
+proton.me
+notion.so
+
+# Shopping
+amazon.com
+amazon.in
+amazon.co.uk
+amazon.de
+amazon.fr
+amazon.co.jp
+flipkart.com
+ebay.com
+walmart.com
+target.com
+bestbuy.com
+aliexpress.com
+alibaba.com
+
+# Banking and payments (bare domain only - a subdomain of a bank is often fake)
+paypal.com
+stripe.com
+paytm.com
+chase.com
+bankofamerica.com
+wellsfargo.com
+icicibank.com
+hdfcbank.com
+sbi.co.in
+
+# India: travel, news, work tools
+irctc.co.in
+ndtv.com
+indiatimes.com
+zoho.com
